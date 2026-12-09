@@ -2,7 +2,13 @@
   "id": "2026-12-09-test",
   "type": "image",
   "publish_at": "2026-12-09T16:30:00+01:00",
-  "media": ["media/2026-12-09-test/01.jpg"],
+  "media": [
+    "media/2026-12-09-test/01.jpg"
+  ],
   "caption": "test",
-  "status": "pending"
+  "status": "published",
+  "container_id": "18126552074018018",
+  "media_id": "18122633195325171",
+  "permalink": "https://www.instagram.com/p/Dgu6f3wl30q/",
+  "published_at": "2026-12-09T15:35:48+00:00"
 }
