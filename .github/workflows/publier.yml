@@ -1,0 +1,39 @@
+name: Publier sur Instagram
+
+# Économie de CI : aucun déclencheur sur push ni sur pull request, seulement les heures de publication
+# (18 h 30 en semaine, 19 h le week-end, heure de Zurich ; deux horaires UTC par créneau pour l'heure d'été).
+# Un passage sans rien à publier dure quelques secondes (une minute facturée au plus).
+on:
+  schedule:
+    - cron: '30 16,17 * * 1-5'
+    - cron: '0 17,18 * * 0,6'
+  workflow_dispatch:
+
+concurrency:
+  group: publier
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publier ce qui est dû
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python3 scripts/publish.py
+      - name: Enregistrer les statuts
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain queue)" ]; then
+            git config user.name "teria-bot"
+            git config user.email "noreply@github.com"
+            git add queue
+            git commit -m "Statuts de publication"
+            git push
+          fi
