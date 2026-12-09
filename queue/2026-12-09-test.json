@@ -1,0 +1,8 @@
+{
+  "id": "2026-12-09-test",
+  "type": "image",
+  "publish_at": "2026-12-09T16:30:00+01:00",
+  "media": ["media/2026-12-09-test/01.jpg"],
+  "caption": "test",
+  "status": "pending"
+}
