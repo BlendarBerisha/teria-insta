@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """Publie sur Instagram (compte professionnel de Teria) les posts de queue/ arrivés à échéance.
 
-API : Instagram API with Instagram Login (graph.instagram.com), publication de contenu.
+API : Instagram API avec connexion unifiée (graph.facebook.com, jeton d'utilisateur système), publication de contenu.
+Pour un jeton « Instagram Login » classique, mettre IG_BASE=https://graph.instagram.com/v23.0.
 Aucune dépendance : bibliothèque standard seulement (pas d'installation, donc peu de minutes de CI).
 
 Variables d'environnement (secrets GitHub, jamais dans le dépôt) :
   IG_ACCESS_TOKEN   jeton d'accès Instagram (obligatoire pour publier)
-  IG_USER_ID        identifiant du compte Instagram (facultatif : « me » par défaut)
-  IG_API_VERSION    version de l'API (facultatif, v23.0 par défaut)
+  IG_USER_ID        identifiant du compte Instagram (obligatoire avec un jeton d'utilisateur système)
+  IG_API_VERSION    version de l'API (facultatif, v25.0 par défaut)
   GITHUB_REPOSITORY propriétaire/dépôt (fourni par GitHub Actions) pour construire les adresses des médias
 
 Utilisation :
@@ -28,8 +29,8 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE = os.path.join(ROOT, "queue")
-API_VERSION = os.environ.get("IG_API_VERSION", "v23.0")
-BASE = os.environ.get("IG_BASE") or f"https://graph.instagram.com/{API_VERSION}"
+API_VERSION = os.environ.get("IG_API_VERSION", "v25.0")
+BASE = os.environ.get("IG_BASE") or f"https://graph.facebook.com/{API_VERSION}"
 GRACE = timedelta(hours=6)          # au-delà, un post en retard n'est plus publié (statut « missed »)
 TYPES = {"carousel", "image", "reel", "story"}
 
