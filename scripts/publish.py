@@ -115,8 +115,9 @@ def problems(item):
                     out.append(f"JPEG illisible : {m}")
                 else:
                     w, h = size
-                    if not 0.8 - 0.01 <= w / h <= 1.91 + 0.01:
-                        out.append(f"proportions hors limites (4:5 à 1,91:1) : {m} ({w}x{h})")
+                    lo = 0.5 if t == "story" else 0.8     # une story accepte le 9:16 ; un post, 4:5 à 1,91:1
+                    if not lo - 0.01 <= w / h <= 1.91 + 0.01:
+                        out.append(f"proportions hors limites ({'9:16' if t == 'story' else '4:5'} à 1,91:1) : {m} ({w}x{h})")
     cap = item.get("caption", "")
     if len(cap) > 2200:
         out.append(f"légende trop longue : {len(cap)} caractères (max 2200)")
