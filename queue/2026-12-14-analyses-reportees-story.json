@@ -1,11 +1,10 @@
 {
   "id": "2026-12-14-analyses-reportees-story",
   "type": "story",
-  "publish_at": "2026-12-14T18:31:00+01:00",
+  "publish_at": "2026-12-16T18:31:00+01:00",
   "media": [
     "media/2026-12-14-analyses-reportees/story.jpg"
   ],
-  "status": "missed",
-  "fiche": "claude/posts/2026-12-10-analyses-reportees.md (projet Teria Insta) ; sans autocollant lien (impossible par l'API)",
-  "note": "échéance dépassée de plus de 6 h le 2026-12-15T12:35+00:00"
+  "status": "pending",
+  "fiche": "claude/posts/2026-12-10-analyses-reportees.md (projet Teria Insta) ; sans autocollant lien (impossible par l'API)"
 }

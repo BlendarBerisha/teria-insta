@@ -1,6 +1,6 @@
 name: Publier sur Instagram
 
-# Économie de CI : aucun déclencheur sur push ni sur pull request, seulement les heures de publication
+# Économie de CI : seulement les heures de publication, plus un déclencheur sur push du dossier trigger/ (Claude y pousse un fichier à l'heure du post : fiable, car l'horloge de GitHub saute des lancements)
 # (18 h 30 en semaine, 19 h le week-end, heure de Zurich). GitHub retarde ou saute parfois les lancements :
 # on passe donc toutes les 10 min autour de l'heure (minutes décalées, moins chargées). Le script ne publie jamais avant l'heure prévue.
 # Un passage sans rien à publier dure quelques secondes (une minute facturée au plus).
@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: '7,17,27,37,47,57 16-18 * * 1-5'
     - cron: '7,17,27,37,47,57 17-19 * * 0,6'
+  push:
+    paths:
+      - 'trigger/**'
   workflow_dispatch:
 
 concurrency:

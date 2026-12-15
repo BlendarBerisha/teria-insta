@@ -1,12 +1,11 @@
 {
   "id": "2026-12-14-analyses-reportees",
   "type": "image",
-  "publish_at": "2026-12-14T18:30:00+01:00",
+  "publish_at": "2026-12-16T18:30:00+01:00",
   "media": [
     "media/2026-12-14-analyses-reportees/01.jpg"
   ],
   "caption": "Une analyse pas utilisée n'est pas perdue.\nLes analyses comprises dans votre abonnement que vous n'utilisez pas sont reportées sur les périodes suivantes. Elles restent disponibles tant que l'abonnement est actif.\nCe qu'on peut construire sur votre parcelle, d'après son règlement. Réponse en 60 s.\nPour essayer : une analyse complète offerte, sans carte bancaire, après inscription.\nDécouvrez Teria sur teria.ch, lien en bio.\n#Valais #immobilier #architecture #urbanisme #parcelle #Teria",
-  "status": "missed",
-  "fiche": "claude/posts/2026-12-10-analyses-reportees.md (projet Teria Insta)",
-  "note": "échéance dépassée de plus de 6 h le 2026-12-15T12:35+00:00"
+  "status": "pending",
+  "fiche": "claude/posts/2026-12-10-analyses-reportees.md (projet Teria Insta)"
 }
