@@ -5,6 +5,7 @@
   "media": [
     "media/2026-12-14-analyses-reportees/story.jpg"
   ],
-  "status": "pending",
-  "fiche": "claude/posts/2026-12-10-analyses-reportees.md (projet Teria Insta) ; sans autocollant lien (impossible par l'API)"
+  "status": "missed",
+  "fiche": "claude/posts/2026-12-10-analyses-reportees.md (projet Teria Insta) ; sans autocollant lien (impossible par l'API)",
+  "note": "échéance dépassée de plus de 6 h le 2026-12-15T12:35+00:00"
 }
